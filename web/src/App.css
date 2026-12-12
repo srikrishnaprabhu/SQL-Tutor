@@ -1,4 +1,3 @@
-
 /* ==============================
    SQL TUTOR - GLOBAL THEME
 ================================ */
@@ -40,13 +39,24 @@ a {
 ================================ */
 
 .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 70px;
+  box-sizing: border-box;
+  z-index: 1000;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(65, 137, 255, 0.25);
-  background: rgba(4, 15, 36, 0.9);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.35);
+  background: rgba(4, 15, 36, 0.95);
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.12);
+}
+
+main {
+  padding-top: 70px;
 }
 
 .brand {
@@ -67,6 +77,30 @@ a {
   color: #32caff;
 }
 
+/* SQL Tutor logo hover effect */
+.brand {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  transform-origin: center;
+}
+
+.brand:hover {
+  transform: translateY(-3px);
+  filter:
+    drop-shadow(0 0 6px rgba(56, 189, 248, 0.65))
+    drop-shadow(0 0 14px rgba(56, 189, 248, 0.35));
+}
+
+.brand-icon {
+  transition: color 0.3s ease, filter 0.3s ease;
+}
+
+.brand:hover .brand-icon {
+  color: #38caff;
+  filter:
+    drop-shadow(0 0 5px #38caff)
+    drop-shadow(0 0 12px rgba(56, 202, 255, 0.8));
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -74,25 +108,41 @@ a {
 }
 
 .nav-links a {
+  display: inline-block;
+  position: relative;
   color: #e2e8f0;
   font-size: 16px;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease, text-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 .nav-links a:hover {
-  color: #38caff;
+  color: #38bdf8;
+  text-shadow:
+    0 0 8px rgba(56, 189, 248, 0.9),
+    0 0 18px rgba(56, 189, 248, 0.6);
+  transform: translateY(-3px);
 }
 
 .login-button {
+  display: inline-block;
   padding: 9px 30px;
   border: 1px solid #438cff;
   border-radius: 13px;
   font-weight: 600;
-  transition: background 0.2s ease;
+  transition: color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, transform 0.25s ease,
+    background 0.25s ease;
 }
 
 .login-button:hover {
+  color: #ffffff;
   background: rgba(37, 99, 235, 0.2);
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 10px rgba(56, 189, 248, 0.55),
+    0 0 22px rgba(56, 189, 248, 0.3);
+  transform: translateY(-2px);
 }
 
 /* ==============================
@@ -182,11 +232,9 @@ a {
   padding: 25px 30px;
   border: 1px solid rgba(76, 142, 255, 0.38);
   border-radius: 17px;
-  background: linear-gradient(
-    135deg,
-    rgba(17, 40, 78, 0.95),
-    rgba(9, 24, 52, 0.95)
-  );
+  background: linear-gradient(135deg,
+      rgba(17, 40, 78, 0.95),
+      rgba(9, 24, 52, 0.95));
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
@@ -290,6 +338,11 @@ a {
   font-size: 34px;
 }
 
+.module-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
 .purple .module-icon {
   color: #ad87ff;
 }
@@ -336,21 +389,53 @@ a {
 ================================ */
 
 .footer {
-  padding: 28px 20px;
+  padding: 35px 7% 20px;
+  background: #071226;
   border-top: 1px solid rgba(65, 137, 255, 0.25);
-  background: rgba(4, 15, 36, 0.8);
-  text-align: center;
 }
 
-.footer span {
-  color: #35caff;
-  font-size: 20px;
-  font-weight: 750;
+.footer-content h3 {
+  color: #38bdf8;
+  margin-bottom: 8px;
 }
 
-.footer p {
-  margin-top: 8px;
-  color: #94a3b8;
+.footer-content p {
+  color: #aab4c5;
+  margin-bottom: 18px;
+}
+
+.footer-divider {
+  height: 1px;
+  background: rgba(203, 213, 225, 0.35);
+  margin: 15px 0;
+}
+
+.footer-links h4 {
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.footer-links nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+.copyright {
+  color: #aab4c5;
+  font-size: 13px;
+  margin-top: 15px;
 }
 
 /* ==============================
@@ -379,6 +464,10 @@ a {
     flex-wrap: wrap;
     gap: 15px;
     padding: 15px 20px;
+  }
+
+  main {
+    padding-top: 115px;
   }
 
   .brand {
@@ -425,4 +514,172 @@ a {
   .module-card {
     min-height: 245px;
   }
+}
+
+/* Neon glow for SVG icons */
+.feature-icon svg,
+.module-icon svg {
+  filter:
+    drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Stronger glow when hovering over cards */
+.feature-card:hover .feature-icon svg,
+.module-card:hover .module-icon svg {
+  filter:
+    drop-shadow(0 0 6px currentColor) drop-shadow(0 0 16px currentColor);
+  transform: scale(1.08);
+}
+
+
+/* Hero electric-blue background glow */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(37, 99, 235, 0.20),
+      transparent 65%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Hero electric-blue background glow */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(37, 99, 235, 0.20),
+      transparent 65%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Feature card ambient glow */
+.feature-card {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.08);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow:
+    0 0 15px rgba(37, 99, 235, 0.18),
+    0 0 30px rgba(37, 99, 235, 0.12);
+  transform: translateY(-5px);
+}
+
+/* Individual learning module glow */
+.module-card {
+  transition: all 0.3s ease;
+}
+
+.module-card.blue {
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.12);
+}
+
+.module-card.purple {
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.12);
+}
+
+.module-card.cyan {
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.12);
+}
+
+/* Stronger module glow on hover */
+.module-card.blue:hover {
+  border-color: #3b82f6;
+  box-shadow:
+    0 0 18px rgba(37, 99, 235, 0.3),
+    0 0 35px rgba(37, 99, 235, 0.16);
+}
+
+.module-card.purple:hover {
+  border-color: #a78bfa;
+  box-shadow:
+    0 0 18px rgba(139, 92, 246, 0.3),
+    0 0 35px rgba(139, 92, 246, 0.16);
+}
+
+.module-card.cyan:hover {
+  border-color: #22d3ee;
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.3),
+    0 0 35px rgba(34, 211, 238, 0.16);
+}
+
+/* Enhanced ambient module glow */
+.module-card.blue {
+  box-shadow:
+    0 0 16px rgba(37, 99, 235, 0.14),
+    0 8px 28px rgba(37, 99, 235, 0.12);
+}
+
+.module-card.purple {
+  box-shadow:
+    0 0 18px rgba(139, 92, 246, 0.16),
+    0 8px 28px rgba(139, 92, 246, 0.14);
+}
+
+.module-card.cyan {
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.16),
+    0 8px 28px rgba(34, 211, 238, 0.14);
+}
+
+/* Primary button glow */
+.primary-button {
+  box-shadow:
+    0 0 12px rgba(37, 99, 235, 0.25),
+    0 0 24px rgba(37, 99, 235, 0.12);
+  transition: all 0.3s ease;
+}
+
+.primary-button:hover {
+  box-shadow:
+    0 0 16px rgba(37, 99, 235, 0.5),
+    0 0 32px rgba(37, 99, 235, 0.3);
+  transform: translateY(-3px);
+}
+
+/* Module button glow */
+.module-button {
+  transition: all 0.3s ease;
+}
+
+.module-card.blue .module-button:hover {
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
+}
+
+.module-card.purple .module-button:hover {
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);
+}
+
+.module-card.cyan .module-button:hover {
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+}
+
+/* Login button glow */
+.login-button {
+  transition: all 0.3s ease;
+}
+
+.login-button:hover {
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+  border-color: #60a5fa;
 }
