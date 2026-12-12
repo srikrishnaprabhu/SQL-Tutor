@@ -1,0 +1,428 @@
+
+/* ==============================
+   SQL TUTOR - GLOBAL THEME
+================================ */
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #06132d;
+  color: #f8fafc;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(0, 102, 255, 0.13), transparent 42%),
+    linear-gradient(180deg, #06132d 0%, #08152f 55%, #06132d 100%);
+}
+
+/* ==============================
+   NAVIGATION
+================================ */
+
+.navbar {
+  height: 70px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(65, 137, 255, 0.25);
+  background: rgba(4, 15, 36, 0.9);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  color: #28c9ff;
+  font-size: 34px;
+}
+
+.brand strong {
+  color: #32caff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #38caff;
+}
+
+.login-button {
+  padding: 9px 30px;
+  border: 1px solid #438cff;
+  border-radius: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.login-button:hover {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 60px 24px 45px;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 100%;
+  height: 230px;
+  top: 80px;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(0, 125, 255, 0.22), transparent 38%),
+    radial-gradient(ellipse at 100% 50%, rgba(0, 125, 255, 0.2), transparent 38%);
+}
+
+.hero h1,
+.hero p,
+.hero a {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  margin: 0 0 15px;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 span,
+.section-heading h2 span {
+  color: #22bfff;
+}
+
+.hero p {
+  max-width: 1000px;
+  margin: 0 auto 28px;
+  color: #cbd5e1;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 30px;
+  border: 1px solid #35caff;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #0799ed, #1749e8);
+  box-shadow: 0 0 22px rgba(0, 132, 255, 0.4);
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 174, 255, 0.6);
+}
+
+/* ==============================
+   FEATURE CARDS
+================================ */
+
+.features {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.feature-card {
+  min-height: 195px;
+  padding: 25px 30px;
+  border: 1px solid rgba(76, 142, 255, 0.38);
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    rgba(17, 40, 78, 0.95),
+    rgba(9, 24, 52, 0.95)
+  );
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #29caff;
+}
+
+.feature-icon {
+  margin-bottom: 12px;
+  color: #35caff;
+  font-size: 35px;
+  font-weight: 700;
+}
+
+.feature-card h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.feature-card p,
+.module-card p {
+  color: #cbd5e1;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   LEARNING MODULES
+================================ */
+
+.modules {
+  max-width: 1320px;
+  margin: 55px auto 70px;
+  padding: 0 25px;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0 0 10px;
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 800;
+}
+
+.section-heading p {
+  color: #b9c9df;
+  font-size: 18px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.module-card {
+  position: relative;
+  min-height: 260px;
+  padding: 25px;
+  border: 1px solid rgba(64, 146, 255, 0.6);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #102b50, #0b1a38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+}
+
+.module-card.blue:hover {
+  box-shadow: 0 0 22px rgba(0, 150, 255, 0.25);
+}
+
+.module-card.purple {
+  border-color: #9564ff;
+  background: linear-gradient(145deg, #25234d, #121c3e);
+}
+
+.module-card.purple:hover {
+  box-shadow: 0 0 22px rgba(149, 100, 255, 0.25);
+}
+
+.module-card.cyan {
+  border-color: #25cbd7;
+  background: linear-gradient(145deg, #103b50, #0b203c);
+}
+
+.module-card.cyan:hover {
+  box-shadow: 0 0 22px rgba(37, 203, 215, 0.25);
+}
+
+
+
+.module-icon {
+  margin-bottom: 12px;
+  color: #35caff;
+  font-size: 34px;
+}
+
+.purple .module-icon {
+  color: #ad87ff;
+}
+
+.cyan .module-icon {
+  color: #36e0e3;
+}
+
+.module-card h3 {
+  margin: 0 0 9px;
+  font-size: 21px;
+}
+
+.module-card p {
+  min-height: 50px;
+  margin-bottom: 22px;
+}
+
+.module-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 9px 22px;
+  border: 1px solid #35caff;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.module-button:hover {
+  background: rgba(37, 153, 255, 0.2);
+}
+
+.purple .module-button {
+  border-color: #a27aff;
+}
+
+.cyan .module-button {
+  border-color: #36e0e3;
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+  padding: 28px 20px;
+  border-top: 1px solid rgba(65, 137, 255, 0.25);
+  background: rgba(4, 15, 36, 0.8);
+  text-align: center;
+}
+
+.footer span {
+  color: #35caff;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.footer p {
+  margin-top: 8px;
+  color: #94a3b8;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 4%;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .features,
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .login-button {
+    padding: 7px 16px;
+  }
+
+  .hero {
+    padding: 45px 20px 35px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .features,
+  .module-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .modules {
+    margin-top: 45px;
+  }
+
+  .section-heading p {
+    font-size: 16px;
+  }
+
+  .module-card {
+    min-height: 245px;
+  }
+}
